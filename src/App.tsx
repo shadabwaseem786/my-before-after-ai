@@ -103,7 +103,8 @@ export default function App(){
  const displaySlotLabel=(slot:Slot)=>progressNaming?({before:'BEFORE',after:'STAGE-1',stage3:'STAGE-2',stage4:'AFTER'} as Record<Slot,string>)[slot]:slotLabel[slot];
  const [overlayText,setOverlayText]=useState(''),[overlaySlot,setOverlaySlot]=useState<Slot>('before'),[overlayEnabled,setOverlayEnabled]=useState(false),[overlayColor,setOverlayColor]=useState('#ffffff'),[overlaySize,setOverlaySize]=useState(24),[overlayX,setOverlayX]=useState(50),[overlayY,setOverlayY]=useState(50);
  const [history,setHistory]=useState<string[]>([]),[future,setFuture]=useState<string[]>([]);
- const canvasRef=useRef<HTMLCanvasElement>(null);\n const pasteTarget=useRef<Slot>('before');
+ const canvasRef=useRef<HTMLCanvasElement>(null);
+ const pasteTarget=useRef<Slot>('before');
  const splitDrag=useRef(false); const overlayDrag=useRef(false);
  function updateSplitFromPointer(e:ReactPointerEvent<HTMLDivElement>){
   const rect=e.currentTarget.parentElement?.getBoundingClientRect();if(!rect)return;
