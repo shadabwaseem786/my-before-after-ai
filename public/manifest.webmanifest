@@ -1,6 +1,6 @@
 {
-  "name": "My Before After",
-  "short_name": "BeforeAfter",
+  "name": "Before After (A app created by Shadab Waseem)",
+  "short_name": "Before After",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#111318",
