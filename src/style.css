@@ -882,3 +882,9 @@
 
 /* Preserve the complete source image in photo upload thumbnails. */
 .upload img{object-fit:contain!important;object-position:center center!important;background:#101319!important}
+
+
+/* Larger photo selection panes; fill the entire pane immediately after import. */
+.upload{height:320px!important;min-height:320px}
+.upload img{width:100%;height:100%;object-fit:fill!important;object-position:center center}
+@media(max-width:700px){.upload{height:260px!important;min-height:260px}}
