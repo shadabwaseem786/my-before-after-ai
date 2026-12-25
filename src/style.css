@@ -790,3 +790,39 @@
  .mobile-bottom-actions{flex:0 0 72px!important;height:72px!important;min-height:72px!important;padding:10px 12px!important}
  .mobile-bottom-actions button{min-height:48px!important}
 }
+
+
+/* Web desktop density pass: compact vertical rhythm without changing editor features. */
+@media(min-width:701px){
+ .shell{max-width:1120px;padding-left:24px;padding-right:24px}
+ .top{height:64px}
+ .intro{padding:30px 0 22px;max-width:720px}
+ .intro h1{font-size:clamp(38px,5vw,54px);line-height:1.02;margin:10px 0}
+ .intro p{font-size:13px;line-height:1.5;margin:8px 0 0;max-width:560px}
+ .workspace{padding:20px 24px;border-radius:14px}
+ .section-head{margin-bottom:10px}
+ .section-head h2{font-size:17px;margin-top:4px}
+ .upload-grid{gap:10px}
+ .upload{height:150px;gap:6px}
+ .upload-icon{width:34px;height:34px}
+ .controls-title{margin-top:18px}
+ .controls{gap:10px}
+ .control{min-height:68px;padding:10px}
+ .control>label{margin-bottom:7px}
+ .presets{margin-top:9px;gap:6px}
+ .presets button{padding:6px 10px}
+ .compare-switch{margin-top:10px;padding:9px 11px}
+ .preview-head{margin-top:18px}
+ .preview{max-height:min(420px,48vh);min-height:180px;border-radius:8px}
+ .adjust-grid{gap:10px}
+ .adjust{padding:10px}
+ .adjust>b{margin-bottom:7px}
+ .gesture-pad{height:145px;margin:8px 0}
+ .gesture-empty{height:72px}
+ .adjust label{margin:6px 0 3px}
+ .manual-adjust{margin-top:8px;padding-top:7px}
+ .local-ai-panel{margin:12px 0;padding:12px;gap:10px}
+ .local-ai-panel h3{font-size:15px}
+ .actions{margin-top:12px}
+ footer{padding:16px 0 20px}
+}
