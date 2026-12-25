@@ -737,3 +737,22 @@
  .mobile-dock{margin-top:0!important;flex:0 0 58px!important}
  .mobile-bottom-actions{flex:0 0 64px!important;margin:0!important}
 }
+
+
+/* v34: let the picture-set pane grow vertically into unused phone space.
+   This is a screen-preview layout change; PNG export keeps the selected ratio. */
+@media(max-width:700px){
+ .mobile-editor{display:flex!important;flex-direction:column!important;height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;overflow:hidden!important}
+ .mobile-canvas{
+  flex:1 1 0!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:180px!important;
+  max-height:none!important;
+  aspect-ratio:auto!important;
+  align-self:stretch!important;
+  box-sizing:border-box!important;
+ }
+ .mobile-status,.mobile-tool-panel,.mobile-dock,.mobile-bottom-actions{flex:0 0 auto!important}
+ .mobile-editor .mobile-tool-panel{max-height:17dvh!important;overflow-y:auto!important}
+}
