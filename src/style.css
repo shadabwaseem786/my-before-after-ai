@@ -857,3 +857,14 @@
  .legacy-workspace .controls-title{margin-top:12px!important}
  .legacy-workspace .preview-head{margin-top:14px!important}
 }
+
+
+/* Correct selector: compact all workspace section headers into a single row. */
+@media(min-width:701px){
+ .workspace .section-head{display:flex!important;align-items:center!important;justify-content:space-between!important;margin:12px 0 8px!important;min-height:28px!important}
+ .workspace .section-head>div:first-child{display:flex!important;flex-direction:row!important;align-items:baseline!important;gap:12px!important;min-width:0!important}
+ .workspace .section-head .eyebrow{display:inline-block!important;white-space:nowrap!important;margin:0!important;line-height:1.2!important}
+ .workspace .section-head h2{display:inline-block!important;margin:0!important;font-size:15px!important;line-height:1.25!important;white-space:nowrap!important}
+ .workspace .section-head .swap,.workspace .section-head .label-toggle{margin-left:auto!important;flex-shrink:0!important}
+ .workspace .preview-head{margin-top:12px!important}
+}
