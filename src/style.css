@@ -977,3 +977,11 @@
  }
  .mobile-editor .mobile-bottom-actions button{min-height:48px!important}
 }
+
+/* v39: use the unused vertical space for the comparison canvas; keep controls docked. */
+@media(max-width:700px){
+ .mobile-editor{display:flex!important;flex-direction:column!important;height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;overflow:hidden!important}
+ .mobile-editor .mobile-canvas{flex:1 1 0!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;align-self:stretch!important;margin:0!important;overflow:hidden!important}
+ .mobile-editor .mobile-tool-panel{flex:0 0 auto!important;margin-top:0!important;min-height:0!important;max-height:17dvh!important;overflow-x:hidden!important;overflow-y:auto!important}
+ .mobile-editor .mobile-dock{margin-top:0!important}
+}
