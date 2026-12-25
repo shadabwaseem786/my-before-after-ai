@@ -826,3 +826,23 @@
  .actions{margin-top:12px}
  footer{padding:16px 0 20px}
 }
+
+
+/* v36 desktop: remove promotional hero and redundant project heading; prioritize editing. */
+@media(min-width:701px){
+ .intro{display:none!important}
+ .top{height:52px!important}
+ .shell{max-width:1180px!important}
+ .legacy-workspace{margin-top:12px!important;padding:14px 18px!important}
+ .legacy-workspace>.section-head:first-child{display:none!important}
+ .projectbar{margin:0 0 12px!important;gap:6px!important}
+ .projectbar input{padding:8px 10px!important}
+ .projectbar .mini{padding:7px 9px!important}
+ .legacy-workspace>.section-head:nth-of-type(2){margin:4px 0 8px!important}
+ .legacy-workspace>.section-head:nth-of-type(2) h2{font-size:16px!important}
+ .upload{height:126px!important}
+ .upload-grid{gap:8px!important}
+ .controls-title{margin-top:12px!important}
+ .preview-head{margin-top:12px!important}
+ footer{padding:10px 0 14px!important}
+}
