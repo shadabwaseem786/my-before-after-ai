@@ -868,3 +868,13 @@
  .workspace .section-head .swap,.workspace .section-head .label-toggle{margin-left:auto!important;flex-shrink:0!important}
  .workspace .preview-head{margin-top:12px!important}
 }
+
+
+/* Clipboard and drag/drop photo import controls. */
+.upload-wrap{display:flex;flex-direction:column;gap:6px;min-width:0}
+.upload-wrap .upload{width:100%;flex:1;min-height:126px}
+.upload-wrap .paste-photo{align-self:flex-start;border:1px solid #3b414b;background:#20242c;color:#d9f36a;border-radius:7px;padding:6px 11px;font:inherit;font-size:11px;cursor:pointer}
+.upload-wrap .paste-photo:hover{border-color:#d9f36a;background:#292f35}
+.upload.drag-over{border-color:#d9f36a!important;background:#222a28!important;box-shadow:inset 0 0 0 2px #d9f36a55}
+.upload-wrap .upload small{max-width:90%;text-align:center}
+@media(max-width:700px){.upload-wrap .paste-photo{font-size:10px;padding:5px 8px}}
