@@ -696,3 +696,33 @@
   aspect-ratio:var(--canvas-ratio)!important;
  }
 }
+
+
+/* v32: keep the mobile editor controls anchored to the bottom of the phone.
+   Preserve the selected canvas ratio; use remaining vertical space above the dock. */
+@media(max-width:700px){
+ .mobile-editor{
+  height:100dvh!important;
+  min-height:100dvh!important;
+  max-height:100dvh!important;
+  overflow:hidden!important;
+ }
+ .mobile-dock{
+  margin-top:auto!important;
+  flex:0 0 58px!important;
+  height:58px!important;
+  min-height:58px!important;
+  position:relative!important;
+  bottom:auto!important;
+ }
+ .mobile-bottom-actions{
+  flex:0 0 64px!important;
+  height:64px!important;
+  min-height:64px!important;
+  position:relative!important;
+  bottom:auto!important;
+  margin:0!important;
+  padding:8px 12px max(8px,env(safe-area-inset-bottom))!important;
+ }
+ .mobile-bottom-actions button{min-height:44px!important}
+}
