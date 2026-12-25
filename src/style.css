@@ -906,3 +906,20 @@
 .upload{height:216px!important;min-height:216px!important}
 .upload-wrap .upload{min-height:216px!important}
 @media(max-width:700px){.upload{height:167px!important;min-height:167px!important}.upload-wrap .upload{min-height:167px!important}}
+
+
+/* v36: final ratio layout override. Earlier v34 rules forced aspect-ratio:auto
+   and flex growth, making every preset look identical. Fit the true-ratio canvas
+   inside the available phone preview area, like a composition editor. */
+@media(max-width:700px){
+ .mobile-editor .mobile-canvas{
+  flex:0 0 auto!important;
+  width:min(100%,calc(48dvh * var(--canvas-ratio)))!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  aspect-ratio:var(--canvas-ratio)!important;
+  align-self:center!important;
+  overflow:hidden!important;
+ }
+}
