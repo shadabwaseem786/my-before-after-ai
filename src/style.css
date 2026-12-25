@@ -756,3 +756,37 @@
  .mobile-status,.mobile-tool-panel,.mobile-dock,.mobile-bottom-actions{flex:0 0 auto!important}
  .mobile-editor .mobile-tool-panel{max-height:17dvh!important;overflow-y:auto!important}
 }
+
+
+/* v35: expand the marked lower editing section into available screen height.
+   The photo-stage cards grow with the panel; tool navigation and export stay visible. */
+@media(max-width:700px){
+ .mobile-editor{height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;overflow:hidden!important}
+ .mobile-tool-panel{
+  flex:1 1 0!important;
+  min-height:150px!important;
+  max-height:none!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:stretch!important;
+ }
+ .mobile-tool-panel>.photo-stage-row{
+  flex:1 1 auto!important;
+  min-height:150px!important;
+  height:100%!important;
+  align-items:stretch!important;
+  padding:10px 12px!important;
+ }
+ .photo-stage-row .mobile-mini-photo{
+  flex:1 1 0!important;
+  width:auto!important;
+  height:auto!important;
+  min-height:130px!important;
+  max-height:none!important;
+ }
+ .mobile-dock{flex:0 0 62px!important;height:62px!important;min-height:62px!important}
+ .mobile-bottom-actions{flex:0 0 72px!important;height:72px!important;min-height:72px!important;padding:10px 12px!important}
+ .mobile-bottom-actions button{min-height:48px!important}
+}
