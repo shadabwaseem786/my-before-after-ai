@@ -103,7 +103,7 @@ export default function App(){
  const displaySlotLabel=(slot:Slot)=>progressNaming?({before:'BEFORE',after:'STAGE-1',stage3:'STAGE-2',stage4:'AFTER'} as Record<Slot,string>)[slot]:slotLabel[slot];
  const [overlayText,setOverlayText]=useState(''),[overlaySlot,setOverlaySlot]=useState<Slot>('before'),[overlayEnabled,setOverlayEnabled]=useState(false),[overlayColor,setOverlayColor]=useState('#ffffff'),[overlaySize,setOverlaySize]=useState(24),[overlayX,setOverlayX]=useState(50),[overlayY,setOverlayY]=useState(50);
  const [history,setHistory]=useState<string[]>([]),[future,setFuture]=useState<string[]>([]);
- const canvasRef=useRef<HTMLCanvasElement>(null);
+ const canvasRef=useRef<HTMLCanvasElement>(null);\n const pasteTarget=useRef<Slot>('before');
  const splitDrag=useRef(false); const overlayDrag=useRef(false);
  function updateSplitFromPointer(e:ReactPointerEvent<HTMLDivElement>){
   const rect=e.currentTarget.parentElement?.getBoundingClientRect();if(!rect)return;
@@ -137,6 +137,25 @@ export default function App(){
  function snapshot(){return JSON.stringify({photos,transforms,layout,ratio,background,labels,gap,projectName,compareMode,reveal,splitPercent,duringEnabled,pairedRows,overlayText,overlaySlot,overlayEnabled,overlayColor,overlaySize,overlayX,overlayY});}
  function commit(fn:()=>void){setHistory(h=>[...h.slice(-39),snapshot()]);setFuture([]);fn();}
  async function choose(slot:Slot,file?:File){if(!file)return;setError('');try{const photo=await fileToData(file);commit(()=>setPhotos(p=>({...p,[slot]:photo})));}catch(e){setError(e instanceof Error?e.message:'Image import failed.');}}
+ async function pasteFromClipboard(slot:Slot){
+  pasteTarget.current=slot;setError('');
+  try{
+   if(!navigator.clipboard?.read)throw new Error('Clipboard image access is not available here. Copy an image, click this photo panel, then press Ctrl+V.');
+   const items=await navigator.clipboard.read();
+   for(const item of items){const type=item.types.find(t=>t.startsWith('image/'));if(type){const blob=await item.getType(type);const ext=type.split('/')[1]?.replace('jpeg','jpg')||'png';await choose(slot,new File([blob],`pasted-photo.${ext}`,{type}));return;}}
+   throw new Error('No image found in clipboard. Copy an image first, then try Paste photo.');
+  }catch(e){setError(e instanceof Error?e.message:'Could not read an image from clipboard. Try Ctrl+V in the selected photo panel.');}
+ }
+ useEffect(()=>{
+  const onPaste=(event:ClipboardEvent)=>{
+   const files=Array.from(event.clipboardData?.items||[]).filter(item=>item.kind==='file'&&item.type.startsWith('image/')).map(item=>item.getAsFile()).filter((f):f is File=>!!f);
+   if(!files.length)return;
+   event.preventDefault();void choose(pasteTarget.current,files[0]);
+  };
+  window.addEventListener('paste',onPaste);
+  return ()=>window.removeEventListener('paste',onPaste);
+ },[]);
+
  function applyPreset(kind:string){commit(()=>{
   setDuringEnabled(false);setPairedRows(1);setCompareMode('side');
   setProgressNaming(kind==='Progress');
@@ -237,7 +256,7 @@ export default function App(){
  <section className="workspace legacy-workspace"><div className="section-head"><div><span className="eyebrow">01 / PROJECT</span><h2>Project workspace</h2></div><div className="inline-actions"><button className="mini" onClick={undo} disabled={!history.length}><Undo2 size={15}/>Undo</button><button className="mini" onClick={redo} disabled={!future.length}><Redo2 size={15}/>Redo</button></div></div>
  <div className="projectbar"><input aria-label="Project name" value={projectName} onChange={e=>setProjectName(e.target.value)} /><button className="mini" onClick={saveProject}><Save size={15}/>Save</button><select aria-label="Saved projects" value={saved.includes(projectName)?projectName:""} onChange={e=>e.target.value&&loadProject(e.target.value)}><option value="">Open saved project…</option>{saved.map(n=><option key={n} value={n}>{n}</option>)}</select><button className="mini" onClick={duplicateProject}>Duplicate</button><button className="mini danger-mini" onClick={deleteProject}>Delete</button></div>
  <div className="section-head"><div><span className="eyebrow">02 / YOUR PHOTOS</span><h2>Choose your moments</h2></div><button className="swap" onClick={swap} disabled={!photos.before||!photos.after}><ArrowLeftRight size={16}/> Swap</button></div>
- <div className={`upload-grid ${layout==='grid'?'four':''}`}>{visibleSlots.map(slot=><label className="upload" key={slot}><input type="file" accept="image/*" onChange={e=>choose(slot,e.target.files?.[0])}/>{photos[slot]?<><img src={photos[slot]!.url} alt={`${slot} preview`} style={{objectFit:'cover'}}/><span className="photo-tag">{displaySlotLabel(slot)}</span><span className="change">Change photo</span></>:<><span className="upload-icon"><ImagePlus/></span><b>{slotLabel[slot]} photo</b><small>Tap to select an image</small></>}</label>)}</div>
+ <div className={`upload-grid ${layout==='grid'?'four':''}`}>{visibleSlots.map(slot=><div className="upload-wrap" key={slot}><label className="upload" onClick={()=>{pasteTarget.current=slot;}} onDragOver={e=>{e.preventDefault();e.currentTarget.classList.add('drag-over');}} onDragLeave={e=>e.currentTarget.classList.remove('drag-over')} onDrop={e=>{e.preventDefault();e.currentTarget.classList.remove('drag-over');pasteTarget.current=slot;const f=e.dataTransfer.files?.[0];if(f)void choose(slot,f);}}><input type="file" accept="image/*" onChange={e=>choose(slot,e.target.files?.[0])}/>{photos[slot]?<><img src={photos[slot]!.url} alt={`${slot} preview`} style={{objectFit:'cover'}}/><span className="photo-tag">{displaySlotLabel(slot)}</span><span className="change">Change photo</span></>:<><span className="upload-icon"><ImagePlus/></span><b>{slotLabel[slot]} photo</b><small>Upload · Drop · or paste</small></>}</label><button className="paste-photo" type="button" onClick={()=>void pasteFromClipboard(slot)}>Paste photo</button></div>)}</div>
  <div className="section-head controls-title"><div><span className="eyebrow">03 / PRESENTATION</span><h2>Layout and style</h2></div></div>
  <div className="controls"><div className="control"><label>LAYOUT</label><div className="seg"><button className={layout==='side'?'active':''} onClick={()=>commit(()=>setLayout('side'))}><Columns2 size={13}/> Side</button><button className={layout==='stack'?'active':''} onClick={()=>commit(()=>setLayout('stack'))}>Stack</button><button className={layout==='grid'?'active':''} onClick={()=>commit(()=>setLayout('grid'))}><Grid2X2 size={13}/> 4-grid</button></div></div>
  <div className="control"><label>CANVAS RATIO</label><select value={ratio} onChange={e=>commit(()=>setRatio(e.target.value))}>{['1:1','4:3','3:4','16:9','9:16'].map(v=><option key={v}>{v}</option>)}</select></div>
