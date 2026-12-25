@@ -210,13 +210,13 @@ export default function App(){
  if(rowMode){const divider=6;ctx.fillStyle='#ffffff';ctx.fillRect(width/2-divider/2,0,divider,height);ctx.fillRect(0,height/2-divider/2,width,divider);const bandH=58,half=width/2;ctx.fillStyle='#e63e50';ctx.fillRect(0,0,half,bandH);ctx.fillStyle='#188b75';ctx.fillRect(half,0,half,bandH);ctx.fillStyle='#fff';ctx.font='bold 28px Arial';ctx.textAlign='center';ctx.fillText('BEFORE',half/2,39);ctx.fillText('AFTER',half+half/2,39);ctx.fillStyle='#e63e50';ctx.fillRect(0,height-bandH,half,bandH);ctx.fillStyle='#188b75';ctx.fillRect(half,height-bandH,half,bandH);ctx.fillStyle='#fff';ctx.fillText('BEFORE',half/2,height-19);ctx.fillText('AFTER',half+half/2,height-19);ctx.textAlign='start';}
  const blob=await new Promise<Blob>((res,rej)=>canvas.toBlob(b=>b?res(b):rej(new Error('PNG export failed.')),'image/png'));const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=(projectName.trim().replace(/[^a-z0-9-_]+/gi,'-')||'comparison')+'.png';a.click();URL.revokeObjectURL(url);
  }catch(e){setError(e instanceof Error?e.message:'Export failed.');}finally{setBusy(false);}}
- return <main className="shell"><header className="top"><div className="brand"><span className="mark"><ArrowLeftRight size={19}/></span><div><b>BEFORE AFTER</b><small>A APP CREATED BY SHADAB WASEEM</small></div></div><span className="privacy">● Photos stay on this device</span></header>
+ return <main className="shell"><header className="top"><div className="brand"><span className="mark"><ArrowLeftRight size={19}/></span><div><b>BEFORE/AFTER</b><small>BY SHADAB WASEEM</small></div></div><span className="privacy">● Photos stay on this device</span></header>
  <section className="intro"><div className="eyebrow">PHOTO COMPARISON WORKSPACE</div><h1>Show the change.<br/><em>Keep the details.</em></h1><p>A focused studio for photo comparisons. Images and saved projects remain in this browser; there is no photo upload service.</p></section>
 
  <section className="mobile-editor">
   <div className="mobile-topbar">
    <button className="mobile-icon" aria-label="Settings" onClick={()=>setActiveTool('Settings')}>⚙</button>
-   <div className="mobile-brand">BEFORE AFTER</div>
+   <div className="mobile-brand">BEFORE/AFTER BY SHADAB WASEEM</div>
    <button className="mobile-text" onClick={()=>{commit(()=>{setPhotos(initialPhotos);setTransforms(initialTransforms);setLayout('side');setRatio('4:3');setGap(12);setSplitPercent(50);setCompareMode('side');setLabels(true);});setError('');setNotice('Editor reset.');}}>Reset</button>
    <button className="mobile-save" onClick={saveProject}>Save</button>
   </div>
@@ -282,5 +282,5 @@ export default function App(){
  </div>
  {ready&&compareMode==='reveal'&&layout!=='grid'&&<div className="reveal-control"><label>BEFORE / AFTER REVEAL <strong>{reveal}%</strong></label><input type="range" min="0" max="100" value={reveal} onPointerDown={()=>{setHistory(h=>[...h.slice(-39),snapshot()]);setFuture([]);}} onChange={e=>setReveal(Number(e.target.value))}/></div>}
  {notice&&<div className="notice">{notice}</div>}{error&&<div className="error">{error}</div>}<div className="actions"><button className="reset" onClick={()=>{commit(()=>{setPhotos(initialPhotos);setTransforms(initialTransforms);});setError('');}}><RotateCcw size={16}/> Reset photos</button><button className="export" disabled={!ready||busy} onClick={exportImage}><Download size={17}/>{busy?'Preparing…':'Export high-resolution PNG'}</button></div></section>
- <footer>BEFORE AFTER <span>·</span> CREATED BY SHADAB WASEEM <span>·</span> LOCAL-FIRST</footer><canvas ref={canvasRef} className="hidden-canvas"/></main>;
+ <footer>BEFORE/AFTER BY SHADAB WASEEM <span>·</span> LOCAL-FIRST</footer><canvas ref={canvasRef} className="hidden-canvas"/></main>;
 }
