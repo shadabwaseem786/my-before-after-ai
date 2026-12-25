@@ -2,7 +2,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'com.mybeforeafter.app',
-  appName: 'Before After (A app created by Shadab Waseem)',
+  appName: 'Before/After by Shadab Waseem',
   webDir: 'dist',
   server: {
     androidScheme: 'https'
