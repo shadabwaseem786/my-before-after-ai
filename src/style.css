@@ -726,3 +726,14 @@
  }
  .mobile-bottom-actions button{min-height:44px!important}
 }
+
+
+/* v33: remove the auto spacer that created a large blank block above the dock.
+   Keep the tool panel, dock and export action adjacent in normal document flow. */
+@media(max-width:700px){
+ .mobile-editor{justify-content:flex-start!important;gap:0!important}
+ .mobile-canvas{flex:0 0 auto!important}
+ .mobile-tool-panel{flex:0 0 auto!important;margin:0!important}
+ .mobile-dock{margin-top:0!important;flex:0 0 58px!important}
+ .mobile-bottom-actions{flex:0 0 64px!important;margin:0!important}
+}
