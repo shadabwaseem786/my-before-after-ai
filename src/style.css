@@ -878,3 +878,7 @@
 .upload.drag-over{border-color:#d9f36a!important;background:#222a28!important;box-shadow:inset 0 0 0 2px #d9f36a55}
 .upload-wrap .upload small{max-width:90%;text-align:center}
 @media(max-width:700px){.upload-wrap .paste-photo{font-size:10px;padding:5px 8px}}
+
+
+/* Preserve the complete source image in photo upload thumbnails. */
+.upload img{object-fit:contain!important;object-position:center center!important;background:#101319!important}
