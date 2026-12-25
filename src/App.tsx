@@ -4,9 +4,9 @@ import { FilesetResolver, ImageSegmenter } from '@mediapipe/tasks-vision';
 
 type Slot = 'before'|'after'|'stage3'|'stage4';
 type Photo = { name:string; url:string; originalUrl?:string; backgroundRemoved?:boolean };
-type Transform = { zoom:number; x:number; y:number; rotation:number; fit:'contain'|'contain' };
+type Transform = { zoom:number; x:number; y:number; rotation:number; fit:'contain'|'cover' };
 type Project = { name:string; photos:Record<Slot,Photo|null>; transforms:Record<Slot,Transform>; layout:'side'|'stack'|'grid'; ratio:string; background:string; labels:boolean; gap:number; compareMode?:'side'|'reveal'; reveal?:number; splitPercent?:number; duringEnabled?:boolean; pairedRows?:number; overlayText?:string; overlaySlot?:Slot; overlayEnabled?:boolean; overlayColor?:string; overlaySize?:number; overlayX?:number; overlayY?:number };
-const blankTransform=():Transform=>({zoom:1,x:0,y:0,rotation:0,fit:'cover'});
+const blankTransform=():Transform=>({zoom:1,x:0,y:0,rotation:0,fit:'contain'});
 const initialPhotos:Record<Slot,Photo|null>={before:null,after:null,stage3:null,stage4:null};
 const initialTransforms:Record<Slot,Transform>={before:blankTransform(),after:blankTransform(),stage3:blankTransform(),stage4:blankTransform()};
 const DB='mba-independent-projects-v1';
