@@ -900,3 +900,9 @@
 .upload{height:308px!important;min-height:308px!important}
 .upload-wrap .upload{min-height:308px!important}
 @media(max-width:700px){.upload{height:238px!important;min-height:238px!important}.upload-wrap .upload{min-height:238px!important}}
+
+
+/* Reduce photo pane height by a further 30% from the current setting. */
+.upload{height:216px!important;min-height:216px!important}
+.upload-wrap .upload{min-height:216px!important}
+@media(max-width:700px){.upload{height:167px!important;min-height:167px!important}.upload-wrap .upload{min-height:167px!important}}
