@@ -888,3 +888,9 @@
 .upload{height:320px!important;min-height:320px}
 .upload img{width:100%;height:100%;object-fit:fill!important;object-position:center center}
 @media(max-width:700px){.upload{height:260px!important;min-height:260px}}
+
+
+/* v37: give both source-photo panes a substantially taller workspace. */
+.upload{height:440px!important;min-height:440px!important}
+.upload-wrap .upload{min-height:440px!important}
+@media(max-width:700px){.upload{height:340px!important;min-height:340px!important}.upload-wrap .upload{min-height:340px!important}}
