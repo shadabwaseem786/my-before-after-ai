@@ -680,3 +680,19 @@
  .mobile-canvas.stack .mobile-photo-slot.before b{top:0!important;bottom:auto!important}
  .mobile-canvas.stack .mobile-photo-slot.after b{top:auto!important;bottom:0!important}
 }
+
+
+/* Ratio selector fix: size the mobile canvas from the chosen aspect ratio.
+   Portrait formats narrow to fit the available height; landscape formats use full width. */
+@media(max-width:700px){
+ .mobile-editor{align-items:stretch}
+ .mobile-canvas{
+  flex:0 0 auto!important;
+  width:min(100%,calc(max(240px,100dvh - 360px) * var(--canvas-ratio)))!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  align-self:center!important;
+  aspect-ratio:var(--canvas-ratio)!important;
+ }
+}
