@@ -985,3 +985,13 @@
  .mobile-editor .mobile-tool-panel{flex:0 0 auto!important;margin-top:0!important;min-height:0!important;max-height:17dvh!important;overflow-x:hidden!important;overflow-y:auto!important}
  .mobile-editor .mobile-dock{margin-top:0!important}
 }
+
+
+/* Photo source chooser */
+.photo-source-backdrop{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.62);backdrop-filter:blur(5px)}
+.photo-source-dialog{width:min(100%,360px);padding:22px;border:1px solid rgba(255,255,255,.14);border-radius:20px;background:#20242d;color:#fff;box-shadow:0 20px 60px rgba(0,0,0,.4);display:flex;flex-direction:column;gap:11px}
+.photo-source-dialog>b{font-size:18px}
+.photo-source-dialog>p{margin:0 0 5px;color:#b9c0cb;font-size:13px}
+.photo-source-dialog>button{min-height:46px;border:0;border-radius:12px;padding:10px 14px;background:#f2f4f7;color:#171a21;font-weight:700;font-size:14px}
+.photo-source-dialog>button.photo-source-cancel{background:transparent;color:#c7ccd5;border:1px solid #555d6a}
+.photo-panel,.paired-photo-row figure,.mobile-photo-slot{cursor:pointer}
